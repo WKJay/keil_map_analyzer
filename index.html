@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KEIL MAP 内存分析器</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="bg-shape bg-shape-a"></div>
+  <div class="bg-shape bg-shape-b"></div>
+
+  <main class="page">
+    <header class="hero">
+      <h1>KEIL MAP 内存分析器</h1>
+      <p>专注编译后内存占用分析：总量、区域、对象级明细、Top 排序。</p>
+    </header>
+
+    <section class="card uploader">
+      <div class="uploader-left">
+        <label for="fileInput" class="btn primary">选择 .map 文件</label>
+        <input id="fileInput" type="file" accept=".map,.txt" />
+      </div>
+      <div id="fileName" class="muted">未选择文件</div>
+      <p id="message" class="message"></p>
+    </section>
+
+    <section class="card">
+      <h2>总体内存</h2>
+      <div class="metric-grid" id="summaryCards"></div>
+      <div class="region-grid" id="regionCards"></div>
+    </section>
+
+    <section class="card">
+      <div class="section-head">
+        <h2>对象占用 Top</h2>
+        <div class="filters">
+          <label>
+            维度
+            <select id="metricSelect">
+              <option value="rom">ROM (Code+RO+RW)</option>
+              <option value="ram">RAM (RW+ZI)</option>
+              <option value="codeIncData">Code (inc.data)</option>
+              <option value="code">Code</option>
+              <option value="incData">inc.data</option>
+              <option value="ro">RO Data</option>
+              <option value="rw">RW Data</option>
+              <option value="zi">ZI Data</option>
+            </select>
+          </label>
+          <label>
+            Top N
+            <input id="topNInput" type="number" min="5" max="100" value="20" />
+          </label>
+          <label>
+            搜索
+            <input id="searchInput" type="text" placeholder="输入对象名" />
+          </label>
+          <button id="exportCsvBtn" class="btn ghost" type="button">导出 CSV</button>
+        </div>
+      </div>
+      <div class="chart-wrap">
+        <canvas id="barChart" width="1200"></canvas>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Object</th>
+              <th>Code</th>
+              <th>Code (inc.data)</th>
+              <th>inc.data</th>
+              <th>RO</th>
+              <th>RW</th>
+              <th>ZI</th>
+              <th>ROM</th>
+              <th>RAM</th>
+              <th>Debug</th>
+            </tr>
+          </thead>
+          <tbody id="objectTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
