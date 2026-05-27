@@ -1,0 +1,105 @@
+<h2>模块依赖关系用什么形式展示？</h2>
+<p class="subtitle">从 Cross References 中提取模块间调用关系，需要选择最适合的展示方式</p>
+
+<div class="options">
+  <div class="option" data-choice="a" onclick="toggleSelect(this)">
+    <div class="letter">A</div>
+    <div class="content">
+      <h3>排行榜 + 可展开依赖列表（推荐）</h3>
+      <p>按依赖数/被依赖数排序的模块列表，点击展开查看具体依赖了谁/被谁依赖。简单实用，无需复杂图形。</p>
+      <div class="mockup" style="margin-top:12px">
+        <div class="mockup-body" style="padding:12px;font-size:12px">
+          <div style="display:flex;gap:12px;margin-bottom:10px">
+            <span style="padding:4px 10px;background:#116d5c;color:white;border-radius:4px">按被依赖数排序</span>
+            <span style="padding:4px 10px;background:#f0f0f0;border-radius:4px">按依赖数排序</span>
+          </div>
+          <div style="background:#f8f8f0;border-radius:4px;border:1px solid #e0e0e0;margin-bottom:6px">
+            <div style="display:flex;justify-content:space-between;padding:8px 12px;background:#fff;border-radius:4px">
+              <span><b>1. taskflash.o</b></span>
+              <span style="color:#ce6f33">被 18 个模块引用 ▼</span>
+            </div>
+            <div style="padding:4px 12px 8px 32px;color:#666;font-size:11px;line-height:1.8">
+              ← dspsci.o, historydata.o, main.o, ledapp.o, modbusregtable.o ...
+            </div>
+          </div>
+          <div style="background:#f8f8f0;border-radius:4px;border:1px solid #e0e0e0;margin-bottom:6px">
+            <div style="display:flex;justify-content:space-between;padding:8px 12px;background:#fff;border-radius:4px">
+              <span><b>2. modbusregtable.o</b></span>
+              <span style="color:#ce6f33">被 15 个模块引用 ▼</span>
+            </div>
+          </div>
+          <div style="background:#f8f8f0;border-radius:4px;border:1px solid #e0e0e0">
+            <div style="display:flex;justify-content:space-between;padding:8px 12px;background:#fff;border-radius:4px">
+              <span><b>3. taskdsp.o</b></span>
+              <span style="color:#ce6f33">被 12 个模块引用 ▼</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="option" data-choice="b" onclick="toggleSelect(this)">
+    <div class="letter">B</div>
+    <div class="content">
+      <h3>热力矩阵图</h3>
+      <p>模块 × 模块的矩阵，单元格颜色深浅表示引用次数。适合直观发现高耦合模块对，但模块多时矩阵会很大。</p>
+      <div class="mockup" style="margin-top:12px">
+        <div class="mockup-body" style="padding:12px">
+          <div style="display:grid;grid-template-columns:90px repeat(5,1fr);gap:2px;font-size:10px;text-align:center">
+            <div></div>
+            <div style="padding:4px;color:#888;writing-mode:vertical-lr;transform:rotate(180deg);height:50px">taskflash</div>
+            <div style="padding:4px;color:#888;writing-mode:vertical-lr;transform:rotate(180deg);height:50px">modbusreg</div>
+            <div style="padding:4px;color:#888;writing-mode:vertical-lr;transform:rotate(180deg);height:50px">taskdsp</div>
+            <div style="padding:4px;color:#888;writing-mode:vertical-lr;transform:rotate(180deg);height:50px">main</div>
+            <div style="padding:4px;color:#888;writing-mode:vertical-lr;transform:rotate(180deg);height:50px">dieselgen</div>
+            <div style="padding:4px;text-align:right;color:#666">dspsci</div>
+            <div style="background:#c8e6c9;padding:8px;border-radius:2px">3</div>
+            <div style="background:#a5d6a7;padding:8px;border-radius:2px">5</div>
+            <div style="background:#e8f5e9;padding:8px;border-radius:2px">1</div>
+            <div style="background:#e8f5e9;padding:8px;border-radius:2px">0</div>
+            <div style="background:#c8e6c9;padding:8px;border-radius:2px">2</div>
+            <div style="padding:4px;text-align:right;color:#666">ledapp</div>
+            <div style="background:#a5d6a7;padding:8px;border-radius:2px">4</div>
+            <div style="background:#e8f5e9;padding:8px;border-radius:2px">1</div>
+            <div style="background:#c8e6c9;padding:8px;border-radius:2px">3</div>
+            <div style="background:#e8f5e9;padding:8px;border-radius:2px">0</div>
+            <div style="background:#e8f5e9;padding:8px;border-radius:2px">0</div>
+            <div style="padding:4px;text-align:right;color:#666">main</div>
+            <div style="background:#66bb6a;padding:8px;border-radius:2px;color:white">8</div>
+            <div style="background:#c8e6c9;padding:8px;border-radius:2px">2</div>
+            <div style="background:#c8e6c9;padding:8px;border-radius:2px">3</div>
+            <div style="background:#f5f5f5;padding:8px;border-radius:2px;color:#ccc">-</div>
+            <div style="background:#c8e6c9;padding:8px;border-radius:2px">2</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="option" data-choice="c" onclick="toggleSelect(this)">
+    <div class="letter">C</div>
+    <div class="content">
+      <h3>两者都要</h3>
+      <p>上方排行榜展示总体耦合概况，点击模块后在下方显示该模块对应的热力矩阵行/列。<br>兼顾宏观概览和微观细节。</p>
+      <div class="mockup" style="margin-top:12px">
+        <div class="mockup-body" style="padding:12px;font-size:12px">
+          <div style="color:#888;margin-bottom:6px">▼ 上方：排行榜</div>
+          <div style="background:#f8f8f0;border-radius:4px;padding:8px;margin-bottom:10px;border:1px solid #e0e0e0">
+            <b>taskflash.o</b> — 被 18 个模块引用，依赖 5 个模块
+          </div>
+          <div style="color:#888;margin-bottom:6px">▼ 下方：选中模块的详细引用列表</div>
+          <div style="background:#fff;border-radius:4px;border:1px solid #e0e0e0;padding:8px">
+            <div style="margin-bottom:6px"><b>引用 taskflash.o 的模块：</b></div>
+            <div style="display:flex;flex-wrap:wrap;gap:4px">
+              <span style="background:#e8f5e9;padding:2px 8px;border-radius:3px;font-size:11px">dspsci.o (3)</span>
+              <span style="background:#c8e6c9;padding:2px 8px;border-radius:3px;font-size:11px">main.o (8)</span>
+              <span style="background:#a5d6a7;padding:2px 8px;border-radius:3px;font-size:11px">ledapp.o (4)</span>
+              <span style="background:#e8f5e9;padding:2px 8px;border-radius:3px;font-size:11px">historydata.o (2)</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

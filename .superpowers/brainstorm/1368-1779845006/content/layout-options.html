@@ -1,0 +1,64 @@
+<h2>新增三个分析面板如何融入现有界面？</h2>
+<p class="subtitle">现有界面采用单页滚动布局：摘要卡片 → 区域卡片 → 柱状图 → 对象明细表</p>
+
+<div class="options">
+  <div class="option" data-choice="a" onclick="toggleSelect(this)">
+    <div class="letter">A</div>
+    <div class="content">
+      <h3>Tab 标签页切换（推荐）</h3>
+      <p>顶部添加标签导航：「内存概览」|「死代码分析」|「库文件分析」|「模块依赖」<br>点击切换显示不同面板，互不干扰，界面整洁</p>
+      <div class="mockup" style="margin-top:12px">
+        <div class="mockup-body" style="padding:12px">
+          <div style="display:flex;gap:4px;border-bottom:2px solid #e0e0e0;padding-bottom:8px;margin-bottom:12px">
+            <span style="padding:6px 16px;background:#116d5c;color:white;border-radius:4px 4px 0 0;font-size:13px">内存概览</span>
+            <span style="padding:6px 16px;background:#f0f0f0;border-radius:4px 4px 0 0;font-size:13px">死代码分析</span>
+            <span style="padding:6px 16px;background:#f0f0f0;border-radius:4px 4px 0 0;font-size:13px">库文件分析</span>
+            <span style="padding:6px 16px;background:#f0f0f0;border-radius:4px 4px 0 0;font-size:13px">模块依赖</span>
+          </div>
+          <div style="background:#f8f8f0;border-radius:6px;padding:16px;min-height:100px;border:1px dashed #ccc">
+            <div style="text-align:center;color:#888">当前选中 Tab 的内容区域</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="option" data-choice="b" onclick="toggleSelect(this)">
+    <div class="letter">B</div>
+    <div class="content">
+      <h3>单页继续追加</h3>
+      <p>在现有柱状图和明细表之后，继续向下追加三个新的面板区域<br>所有内容在一个页面中上下滚动浏览</p>
+      <div class="mockup" style="margin-top:12px">
+        <div class="mockup-body" style="padding:12px">
+          <div style="background:#e8f5e9;border-radius:4px;padding:8px;margin-bottom:6px;font-size:12px;color:#666">摘要卡片区域</div>
+          <div style="background:#e8f5e9;border-radius:4px;padding:8px;margin-bottom:6px;font-size:12px;color:#666">区域卡片区域</div>
+          <div style="background:#e8f5e9;border-radius:4px;padding:8px;margin-bottom:6px;font-size:12px;color:#666">柱状图 + 对象明细表</div>
+          <div style="background:#fff3e0;border-radius:4px;padding:8px;margin-bottom:6px;font-size:12px;color:#ce6f33;font-weight:bold">↓ 新增：死代码分析面板</div>
+          <div style="background:#fff3e0;border-radius:4px;padding:8px;margin-bottom:6px;font-size:12px;color:#ce6f33;font-weight:bold">↓ 新增：库文件分析面板</div>
+          <div style="background:#fff3e0;border-radius:4px;padding:8px;font-size:12px;color:#ce6f33;font-weight:bold">↓ 新增：模块依赖面板</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="option" data-choice="c" onclick="toggleSelect(this)">
+    <div class="letter">C</div>
+    <div class="content">
+      <h3>左侧边栏导航</h3>
+      <p>添加固定的左侧导航栏，点击不同菜单项切换右侧内容区域<br>类似文档站点的导航风格</p>
+      <div class="mockup" style="margin-top:12px">
+        <div class="mockup-body" style="padding:0;display:flex;min-height:160px">
+          <div style="width:140px;background:#2c3e50;padding:12px;flex-shrink:0">
+            <div style="color:#ecf0f1;font-size:12px;padding:8px;background:rgba(255,255,255,0.15);border-radius:4px;margin-bottom:4px">内存概览</div>
+            <div style="color:#95a5a6;font-size:12px;padding:8px;margin-bottom:4px">死代码分析</div>
+            <div style="color:#95a5a6;font-size:12px;padding:8px;margin-bottom:4px">库文件分析</div>
+            <div style="color:#95a5a6;font-size:12px;padding:8px">模块依赖</div>
+          </div>
+          <div style="flex:1;background:#f8f8f0;padding:16px;display:flex;align-items:center;justify-content:center">
+            <span style="color:#888;font-size:13px">内容区域</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

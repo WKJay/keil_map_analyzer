@@ -1,0 +1,83 @@
+<h2>死代码分析面板展示到什么粒度？</h2>
+<p class="subtitle">.map 文件中记录了每个被移除的段名和大小，例如 "Removing dspsci.o(i.cmdInitQueue), (80 bytes)"</p>
+
+<div class="options">
+  <div class="option" data-choice="a" onclick="toggleSelect(this)">
+    <div class="letter">A</div>
+    <div class="content">
+      <h3>对象级汇总 + 可展开明细（推荐）</h3>
+      <p>默认展示每个 .o 文件的死代码总量和死代码率（被移除 / 总量）。点击展开可查看具体被移除了哪些函数/变量。</p>
+      <div class="mockup" style="margin-top:12px">
+        <div class="mockup-body" style="padding:12px;font-size:12px">
+          <div style="display:flex;gap:8px;margin-bottom:10px;padding-bottom:8px;border-bottom:1px solid #e0e0e0">
+            <span style="color:#888">排序：</span>
+            <span style="padding:2px 8px;background:#116d5c;color:white;border-radius:3px;font-size:11px">按移除字节数</span>
+            <span style="padding:2px 8px;background:#f0f0f0;border-radius:3px;font-size:11px">按死代码率</span>
+          </div>
+          <div style="background:#fff;border-radius:4px;border:1px solid #e0e0e0;margin-bottom:4px">
+            <div style="display:flex;align-items:center;padding:8px 12px;gap:12px">
+              <span style="color:#ce6f33;cursor:pointer">▼</span>
+              <b style="width:120px">cpu_core.o</b>
+              <span style="color:#e53935;font-weight:bold">移除 698 字节</span>
+              <div style="flex:1;height:8px;background:#f0f0f0;border-radius:4px;overflow:hidden">
+                <div style="width:85%;height:100%;background:linear-gradient(90deg,#ff7043,#e53935);border-radius:4px"></div>
+              </div>
+              <span style="color:#e53935;font-weight:bold">死代码率 85%</span>
+            </div>
+            <div style="padding:4px 12px 8px 36px;color:#666;font-size:11px;line-height:2">
+              <div style="display:flex;justify-content:space-between;border-bottom:1px dotted #eee">
+                <span>i.CPU_CntTrailZeros64</span><span>40 bytes</span>
+              </div>
+              <div style="display:flex;justify-content:space-between;border-bottom:1px dotted #eee">
+                <span>i.CPU_Init</span><span>18 bytes</span>
+              </div>
+              <div style="display:flex;justify-content:space-between">
+                <span>.constdata</span><span>256 bytes</span>
+              </div>
+              <span style="color:#aaa">...共 18 项</span>
+            </div>
+          </div>
+          <div style="background:#fff;border-radius:4px;border:1px solid #e0e0e0">
+            <div style="display:flex;align-items:center;padding:8px 12px;gap:12px">
+              <span style="color:#aaa;cursor:pointer">▶</span>
+              <b style="width:120px">taskdispoled.o</b>
+              <span style="color:#ff7043;font-weight:bold">移除 2,840 字节</span>
+              <div style="flex:1;height:8px;background:#f0f0f0;border-radius:4px;overflow:hidden">
+                <div style="width:32%;height:100%;background:linear-gradient(90deg,#ff7043,#e53935);border-radius:4px"></div>
+              </div>
+              <span style="color:#ff7043">死代码率 32%</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="option" data-choice="b" onclick="toggleSelect(this)">
+    <div class="letter">B</div>
+    <div class="content">
+      <h3>仅汇总统计</h3>
+      <p>只展示 .o 文件级别的总量和死代码率，不展示具体被移除了哪些函数。更简洁但丢失细节。</p>
+      <div class="mockup" style="margin-top:12px">
+        <div class="mockup-body" style="padding:12px;font-size:12px">
+          <div style="background:#fff;border-radius:4px;border:1px solid #e0e0e0;margin-bottom:4px;padding:8px 12px;display:flex;align-items:center;gap:12px">
+            <b style="width:120px">cpu_core.o</b>
+            <span style="color:#e53935;font-weight:bold">移除 698 字节</span>
+            <div style="flex:1;height:8px;background:#f0f0f0;border-radius:4px;overflow:hidden">
+              <div style="width:85%;height:100%;background:#e53935;border-radius:4px"></div>
+            </div>
+            <span>85%</span>
+          </div>
+          <div style="background:#fff;border-radius:4px;border:1px solid #e0e0e0;padding:8px 12px;display:flex;align-items:center;gap:12px">
+            <b style="width:120px">taskdispoled.o</b>
+            <span style="color:#ff7043;font-weight:bold">移除 2,840 字节</span>
+            <div style="flex:1;height:8px;background:#f0f0f0;border-radius:4px;overflow:hidden">
+              <div style="width:32%;height:100%;background:#ff7043;border-radius:4px"></div>
+            </div>
+            <span>32%</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
